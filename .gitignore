@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TrashNet runtime data
+data/
+models/*.tflite
+.DS_Store
+CLAUDE.md
+init.md
