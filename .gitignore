@@ -223,3 +223,8 @@ models/*.tflite
 .DS_Store
 CLAUDE.md
 init.md
+
+# Dataset extracted files (source of truth is the submodule zip)
+model/trashnet/data/dataset-resized/
+# Training outputs
+model/output/
