@@ -219,7 +219,6 @@ __marimo__/
 
 # TrashNet runtime data
 data/
-models/*.tflite
 .DS_Store
 CLAUDE.md
 init.md
