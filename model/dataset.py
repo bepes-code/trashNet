@@ -92,6 +92,7 @@ def build_dataset(
     if shuffle:
         ds = ds.shuffle(buffer_size=len(items), seed=SEED)
     ds = ds.map(_load_and_preprocess, num_parallel_calls=tf.data.AUTOTUNE)
+    ds = ds.apply(tf.data.experimental.ignore_errors())
     if augment:
         ds = ds.map(_augment, num_parallel_calls=tf.data.AUTOTUNE)
     ds = ds.batch(BATCH_SIZE).prefetch(tf.data.AUTOTUNE)
