@@ -1184,9 +1184,11 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "grpcio" },
     { name = "httpx" },
     { name = "opencv-python" },
     { name = "paho-mqtt" },
+    { name = "protobuf" },
     { name = "pyserial" },
     { name = "uvicorn" },
 ]
@@ -1208,11 +1210,13 @@ train = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.111" },
+    { name = "grpcio", specifier = ">=1.60" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "numpy", marker = "extra == 'train'", specifier = ">=1.26" },
     { name = "opencv-python", specifier = ">=4.9" },
     { name = "paho-mqtt", specifier = ">=2.0" },
+    { name = "protobuf", specifier = ">=4.25" },
     { name = "pyserial", specifier = ">=3.5" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },

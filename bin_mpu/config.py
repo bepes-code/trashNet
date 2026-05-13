@@ -6,9 +6,11 @@ from pathlib import Path
 @dataclass
 class Config:
     # Paths
-    model_path: Path = Path("models/classifier.tflite")
+    model_path: Path = Path("models/trash_classifier.tflite")
     db_path: Path = Path("data/samples.db")
     image_dir: Path = Path("data/images")
+    # Keras SavedModel used for on-device fine-tuning (only required if FL enabled)
+    saved_model_path: Path = Path("model/output/saved_model")
 
     # Camera
     camera_index: int = 0
@@ -20,9 +22,12 @@ class Config:
     burst_interval_s: float = 0.2
 
     # Inference
-    # Labels must match model output order
-    labels: list[str] = field(default_factory=lambda: ["glass", "paper", "carton"])
+    # Labels MUST match the trained model's output order (alphabetical from train.py)
+    labels: list[str] = field(default_factory=lambda: ["cardboard", "glass", "paper", "plastic"])
     confidence_threshold: float = 0.8
+
+    # Servo lid
+    lid_open_duration_s: float = 3.0  # how long lid stays open on correct-bin match
 
     # Labeling web UI
     http_port: int = 8080
@@ -34,15 +39,27 @@ class Config:
     serial_baud: int = 115200
     serial_timeout_s: float = 2.0
 
-    # MQTT
+    # MQTT (telemetry to TrashUQ backend)
+    mqtt_enabled: bool = True
     mqtt_host: str = "bepes-server"
     mqtt_port: int = 1883
-    mqtt_topic_events: str = "trashnet/events"
-    mqtt_topic_commands: str = "trashnet/commands"
+    mqtt_topic_root: str = "arduino"  # matches TrashUQ backend Settings.mqtt_topic_root
+    mqtt_username: str | None = None
+    mqtt_password: str | None = None
+    heartbeat_interval_s: float = 30.0
 
-    # Upload
-    server_url: str = "http://bepes-server:8000"
-    upload_batch_size: int = 50
+    # Federated learning (gRPC to TrashUQ backend)
+    fl_enabled: bool = False
+    fl_host: str = "bepes-server"
+    fl_port: int = 50051
+    # Fine-tune trigger: run a fine-tune round after this many new user labels
+    fl_trigger_user_samples: int = 10
+    fl_epochs: int = 3
+    fl_batch_size: int = 8
+    fl_learning_rate: float = 1e-4
 
     # Which material this bin accepts (set at deploy time)
     bin_class: str = "paper"
+
+    # Stable per-bin device id used in MQTT topics + FL client_id
+    device_id: str = "paper-bin-01"

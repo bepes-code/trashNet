@@ -10,6 +10,8 @@ dependencies = [
     "pyserial>=3.5",
     "fastapi>=0.111",
     "uvicorn>=0.29",
+    "grpcio>=1.60",
+    "protobuf>=4.25",
 ]
 
 [project.optional-dependencies]
@@ -37,6 +39,7 @@ packages = ["bin_mpu"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["bin_mpu/fl_pb2.py", "bin_mpu/fl_pb2_grpc.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]

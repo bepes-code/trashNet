@@ -51,7 +51,8 @@ class Classifier:
         resized = cv2.resize(rgb, (self._input_w, self._input_h))
         tensor = resized.astype(self._input_dtype)
         if self._input_dtype == np.float32:
-            tensor = tensor / 255.0
+            # MobileNetV2 expects [-1, 1] (same as keras preprocess_input)
+            tensor = (tensor / 127.5) - 1.0
         tensor = np.expand_dims(tensor, axis=0)
 
         self._interpreter.set_tensor(self._input_idx, tensor)

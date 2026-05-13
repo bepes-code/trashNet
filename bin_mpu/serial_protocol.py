@@ -20,8 +20,12 @@ logger = logging.getLogger(__name__)
 
 CMD_LED_ON = "LED_ON"
 CMD_LED_OFF = "LED_OFF"
+CMD_LID_OPEN = "LID_OPEN"
+CMD_LID_CLOSE = "LID_CLOSE"
 
 EVT_PIR_TRIG = "PIR_TRIG"
+EVT_LID_OPENED = "LID_OPENED"
+EVT_LID_CLOSED = "LID_CLOSED"
 
 
 class MCULink:
@@ -60,6 +64,12 @@ class MCULink:
 
     def led_off(self) -> None:
         self.send(CMD_LED_OFF)
+
+    def lid_open(self) -> None:
+        self.send(CMD_LID_OPEN)
+
+    def lid_close(self) -> None:
+        self.send(CMD_LID_CLOSE)
 
     def _read_loop(self) -> None:
         assert self._ser is not None
